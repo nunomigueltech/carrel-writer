@@ -44,7 +44,7 @@ DOCX, EPUB and PDF (intent 032–intent 034); the archive (intent 012).
 
 ## Notes
 - Writers are pure Swift in `CarrelModel` and tested on Linux. No pandoc. Reason: pandoc's GPL licence, and it does not run on iOS.
-- Exports never include highlights or `origin` marks.
+- Exports never include highlights. They do not carry `origin` marks, except that AI-origin text needs the machine-readable marking that intent 065 defines (EU AI Act Article 50(2) applies from launch).
 - Tier: foundation.
 - Depends on: intent 007.
 - Research (reports in `docs/research/`): interop F2, C6, C9 (HTML part), D5, D6, D7, L7 (export App Intent); client C6, D3.

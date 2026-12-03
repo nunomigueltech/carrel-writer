@@ -13,7 +13,7 @@ Offer optional timed sprints as an active form of time goals, and a history of w
 ## Scope
 **In scope:**
 
-- Sprints of 15, 25 or 45 minutes, with a Live Activity on iPhone that also appears in the Mac menu bar.
+- Sprints of 15, 25 or 45 minutes, with a Live Activity on iPhone. macOS 26 shows a paired iPhone's Live Activity in the Mac menu bar when that iPhone is nearby. A sprint started on the Mac shows its timer in intent 036's menu bar extra.
 - An end-of-sprint summary.
 - Sprint minutes count as active minutes.
 - Stats:

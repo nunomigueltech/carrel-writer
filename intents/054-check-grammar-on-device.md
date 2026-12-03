@@ -13,7 +13,7 @@ Offer offline English grammar checking tuned for fiction, using Harper (Apache-2
 ## Scope
 **In scope:**
 
-- Embedding Harper. A short spike first compares its WASM/JS build inside the editor bundle with a Rust static library called from Swift.
+- Embedding Harper. A short spike first compares its WASM/JS build (`harper.js`, published on npm under Apache-2.0) inside the editor bundle with a Rust static library called from Swift. The spike measures the bundle size and the load time in WKWebView.
 - Per-rule toggles.
 - Fiction defaults that relax rules inside dialogue.
 - The world and project dictionaries.
@@ -30,7 +30,7 @@ other languages; LLM grammar.
 - [ ] The licence is in the acknowledgements.
 
 ## Notes
-- The WASM route is preferred because the editor is web-based. Whether a usable Harper WASM build exists is unverified.
+- The WASM route is preferred because the editor is web-based. A WASM build exists. The npm package unpacks to 95.8 MB across several builds, and the size of the WASM actually shipped is unverified.
 - Default: English-only.
 - Tier: later.
 - Depends on: intent 026.

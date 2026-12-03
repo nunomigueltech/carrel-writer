@@ -29,10 +29,11 @@ prose generation; chat history beyond one thread per card.
 - [ ] There is no "write this" action anywhere.
 - [ ] Each card shows its sources.
 - [ ] A pinned card is stored with the `ai` origin.
-- [ ] Median time to first card is under 2.5 s on Wi-Fi (target).
+- [ ] Median time to first card is under 2.5 s on Wi-Fi (target). This is reachable only with reasoning fully off, and that latency is unmeasured for most candidates, so it is a measurement in the intent 043 bake-off.
 
 ## Notes
 - Default: the assistant never drafts prose (non-blocking owner question).
+- The Authors Guild Human Authored programme counts AI help "to develop characters and plot" as outside its intent, even if no AI text appears. The ideation templates ("What does [character] want in this scene?", options, "What could go wrong here?") are character and plot development, so an author who uses them should not be told the work fits Human Authored (intent 065).
 - Tier: core.
 - Depends on: intent 044.
 - Research (reports in `docs/research/`): ai AI-07, D8, §2.2.

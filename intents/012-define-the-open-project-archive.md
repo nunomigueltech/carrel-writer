@@ -20,7 +20,7 @@ Define a documented, zipped `.carrel` archive that is readable and lossless. It 
   - notes and entries as Markdown with YAML front matter, plus exact JSON;
   - `comments.json` with anchors;
   - `assets/`;
-  - `history/<doc>.automerge`, on by default;
+  - `history/<doc>`, the CRDT document bytes in the format intent 004 chooses, on by default;
   - `FORMAT.md`.
 - A schema version.
 - Restoring into a new work, through intent 010's committer.

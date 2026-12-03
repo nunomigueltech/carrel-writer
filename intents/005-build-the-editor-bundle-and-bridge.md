@@ -26,7 +26,8 @@ Build a ProseMirror bundle that loads a chapter document in the format intent 00
 - Undo and redo that stay local to the user.
 - ⌘↩ inserts a scene break.
 - Light and dark typography CSS.
-- The WebKit spellcheck attribute and Writing Tools off by default.
+- The WebKit spellcheck attribute and Writing Tools off by default. Also set `writingsuggestions="false"` if inline predictions should stay off.
+- Remote changes and decorations are queued while an IME composition is in progress and applied at `compositionend`.
 - A notes mode using the notes schema.
 - Playwright tests in WebKit.
 
@@ -37,7 +38,7 @@ the native host (intent 006); origin rules (intent 008); highlighting (intent 02
 ## Acceptance criteria
 - [ ] A Playwright WebKit test loads the 10k-word fixture, types 500 characters, and the emitted changes decode to the expected ChapterDoc.
 - [ ] Per-keystroke latency is under 16 ms in WebKit on CI.
-- [ ] A remote change applied while typing keeps the caret and the selection.
+- [ ] A remote change applied while typing keeps the caret and the selection, and does not break an in-progress IME composition.
 - [ ] A fixture test checks the Swift mirror of the bridge enum.
 - [ ] The bundle is self-contained and makes no network access. The JavaScript is 300 KB gzip or less, excluding the CRDT WASM; the WASM size is recorded.
 

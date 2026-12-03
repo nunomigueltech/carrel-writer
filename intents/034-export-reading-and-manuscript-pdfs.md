@@ -13,10 +13,10 @@ Produce paginated PDFs for beta readers and home printing, in two presets: Manus
 ## Scope
 **In scope:**
 
-- A short rendering spike: WebKit PDF output versus the platform print renderers.
+- A short rendering spike comparing the print paths only: `viewPrintFormatter` inside a `UIPrintPageRenderer` on iOS, and `WKWebView.printOperation` on macOS (TextKit as the fallback). `WKWebView.createPDF` is ruled out, because it makes one tall page. A spike question is whether CSS page breaks are honoured on the print path.
 - Page numbers.
 - Each chapter on a new page.
-- A PDF outline of chapters.
+- A PDF outline of chapters, added by post-processing with PDFKit (`PDFOutline`, with page indices recorded during layout), because neither print path writes an outline.
 
 **Out of scope:**
 

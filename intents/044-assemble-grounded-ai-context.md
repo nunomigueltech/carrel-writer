@@ -18,7 +18,7 @@ Build the shared component that turns the author's project into a small, cacheab
 - Full entries retrieved for names that intent 022's matcher finds in the working window.
 - Lazy chapter summaries of about 150 words, generated through `summarize`. They are stored on the device as AI-origin metadata, the author can view them, and they are refreshed after substantial changes.
 - Stable ordering of the request prefix.
-- A token budget under 100K, trimming the oldest summaries first.
+- A token budget under 100K, trimming the oldest summaries first. Tokens are counted with the target model's own tokenizer (newer Claude tokenizers give about 1.8 tokens per English word), because some models bill a higher rate above 100K prompt tokens.
 - Respect for Human-only and "Keep this out of AI".
 
 **Out of scope:**

@@ -38,6 +38,7 @@ sprints and stats (intent 057); widgets (intent 058); reminders (intent 039).
 
 ## Notes
 - Default is a weekly rhythm, not a daily streak. Ask the first user (non-blocking question). A daily rhythm of 7 with grace uses the same engine.
+- The case for flexible goals rests on streak research (broken-streak awareness lowers later engagement; Duolingo found up to 2 streak freezes raised daily active learners), not on NaNoWriMo's successors. The largest successor, Novel November, kept the 50,000-words-in-30-days format. Consider a one-tap "50k in November" deadline template.
 - Tier: core.
 - Depends on: intent 009, intent 008.
 - Research (reports in `docs/research/`): product P19, P20, D22–D26; client C5.

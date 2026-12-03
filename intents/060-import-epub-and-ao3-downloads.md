@@ -29,6 +29,7 @@ any fetch from archiveofourown.org.
 
 ## Notes
 - No automated AO3 access. Reason: there is no public API, and the terms forbid it (interop D10).
+- Fixtures are saved files, not live downloads. AO3 was offline from 29 Oct to 15 Nov 2026 after a security incident, and some features stayed off afterwards. Check with the first user that downloads work before relying on them.
 - Tier: later.
 - Depends on: intent 010.
 - Research (reports in `docs/research/`): interop L2, D10.

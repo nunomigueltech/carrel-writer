@@ -14,7 +14,7 @@ Move content-addressed files (voice-note audio, entry images, imported images) b
 **In scope:**
 
 - A private bucket at `user_id/<hash>`.
-- Resumable, quota-aware upload and download.
+- Resumable, quota-aware upload and download, using TUS resumable uploads (6 MB chunks, upload URLs last 24 h).
 - Lazy download.
 - Garbage collection after trash purge.
 

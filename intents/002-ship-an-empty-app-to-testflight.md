@@ -32,7 +32,8 @@ the watch target (intent 068); App Store submission; push entitlement (intent 05
 
 ## Notes
 - Default hardware is a base Apple-silicon Mac mini. Alternatives are a rented cloud Mac at about $109/month, or the first user's MacBook.
-- Xcode Cloud includes 25 hours a month. GitHub macOS runners are a fallback only.
+- Xcode Cloud includes 25 hours a month. It stays the path for signing and TestFlight.
+- GitHub-hosted macOS runners are free while the repo is public (they cost $0.062 a minute if it goes private). Use them for the CRDT target and for `xcodebuild` compile checks before the Mac arrives (intent 001).
 - Default distribution at launch is one App Store universal purchase. Pricing is held in the held subscriptions proposal.
 - Tier: foundation.
 - Depends on: intent 001.

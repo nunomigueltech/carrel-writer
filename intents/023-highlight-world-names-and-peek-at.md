@@ -34,6 +34,7 @@ a first-mention-only option (follow-up if noisy).
 
 ## Notes
 - A custom VoiceOver rotor over WKWebView content is unverified. Fall back to ARIA links.
+- LegendKeeper underlines only the first occurrence of a name, which is prior art for the first-mention option.
 - Tier: core.
 - Depends on: intent 022.
 - Research (reports in `docs/research/`): product P10, D13, D34; client C3.

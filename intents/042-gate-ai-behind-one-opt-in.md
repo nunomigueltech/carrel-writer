@@ -26,14 +26,15 @@ Make AI provably invisible and inert until the author opts in, and make the opt-
   - The plain-language AI policy page.
   - An on-device activity log (time, feature, included items, approximate cost) with view and clear.
   - "What did the assistant see?" links from every AI surface.
-- Apple Writing Tools stays off. An advanced "Allow Writing Tools" toggle appears only with AI on.
+- Apple Writing Tools stays off. An advanced "Allow Writing Tools" toggle appears only with AI on. The setting is per web view configuration and cannot be flipped live, so the toggle recreates the web view (or uses a second configuration).
+- The AI policy page and consent sheet say that system AI features outside Carrel's control (for example the system Siri item that can appear in the text selection menu on iOS 27.2) cannot be hidden.
 
 **Out of scope:**
 
 individual features; collaborator rules (intent 067).
 
 ## Acceptance criteria
-- [ ] On a fresh install, a UI test walks every screen and menu and finds no AI string except the single Settings row.
+- [ ] On a fresh install, a UI test walks every screen and menu and finds no Carrel AI surface except the single Settings row. System menus and system Siri are outside Carrel's control and are excluded.
 - [ ] With AI off, a scripted editing session makes zero requests to `/ai/*`.
 - [ ] Turning AI off and on again restores AI notes unchanged.
 - [ ] A Human-only project shows no AI controls.
@@ -43,6 +44,8 @@ individual features; collaborator rules (intent 067).
 
 ## Notes
 - Spelling, dictation and voice notes are not AI and are never gated.
+- The policy copy needs no 30-day abuse-retention caveat for a Bedrock-hosted Claude route: no model-specific retention applies to those models. Other providers differ (intent 041).
+- Consider telling the author in the consent sheet that using ideation on characters or plot likely rules out Authors Guild Human Authored certification (intent 045, intent 065).
 - Defaults: the Settings row is acceptable as the only trace of AI; policy wording gets a legal review before public launch.
 - Tier: core.
 - Depends on: intent 041, intent 009.

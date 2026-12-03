@@ -1131,3 +1131,243 @@ Spelling, grammar and voice notes are free because they run on the device. If a 
 - Actual refusal rates on dark fiction for Haiku 5.5.
 
 The web-search budget ran out before these could be checked.
+
+
+---
+
+# Verification addendum (2026-12-03)
+
+A second pass re-checked the claims this report left unverified. Where a row below corrects the text above, the row wins.
+
+
+Scope: the claims the architecture rests on (AI gateway, Opt-in rules, Cost rows and "Known unverified facts"), plus items 1–10 of the brief and the coordinator's "Model choice audit". Primary vendor pages were fetched on 2026-12-03 unless marked (V2 = secondary only).
+
+Status key: **CONFIRMED**, **CORRECTED** (the report is wrong or materially incomplete), **STILL UNVERIFIED**.
+
+## 1. Claim table
+
+### 1a. Anthropic models and prices (item 1)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 1 | §0: "**Claude Haiku 5.5** ($0.10 in / $0.50 out per million tokens, $0.01 cached read, 1M-token context)"; D1: "for prompts up to 100K tokens" | CONFIRMED | $0.10 in / $0.50 out / $0.01 cache read / $0.125 5-min write / $0.20 1-h write for prompts ≤100,000 tokens. For prompts over 100K tokens: $0.50 / $2.50 / $0.05 read. 1M context, 128K output. Released 2026-10-07. Retirement not before 2027-10-07. | https://platform.claude.com/docs/en/about-claude/pricing ; https://platform.claude.com/docs/en/models/haiku-5-5/overview | None on price. See row 4 on tokens. |
+| 2 | D1: "A cache read costs 10% of normal input, and a prefix as short as 512 tokens can be cached" | CONFIRMED | 0.1x for Haiku 5.5. Minimum cacheable prompt is 512 tokens, the same on Bedrock (explicit caching, up to 4 checkpoints, 5-min and 1-h TTL). | Haiku 5.5 overview; https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html | Bedrock supports **explicit** breakpoints only. Automatic `cache_control` is not supported on bedrock-runtime. Intent 041 already plans proxy-placed breakpoints. |
+| 3 | D1: "Thinking can be turned off on Haiku 5.5 at effort `high` or below"; "Artificial Analysis lists a 189 s time to first token at *max* effort" | CONFIRMED | Bedrock card: "adaptive thinking is on by default and can be turned off … effort capped at high when thinking is disabled". Artificial Analysis (AA): Max 189.39 s time to first **answer** token. Other AA figures: xhigh 46.6 s, high 19.5 s, medium 10.5 s, **low 5.89 s**. AA has not measured a thinking-off variant. | Bedrock Haiku 5.5 card; https://artificialanalysis.ai/models/claude-haiku-5-5 | Intent 045's "first card under 2.5 s" target is reachable only with thinking **off**, and that latency is unmeasured. The bake-off (intent 043) must measure it. |
+| 4 | D1: "Sonnet 5.5 costs $2 / $10 with a $0.10 cached read and 1M context … a whole manuscript (about 120K tokens)"; AI-11: "A 100K-word manuscript … under $1" | CORRECTED (token count) | Prices CONFIRMED: $2 / $10, cache read $0.10 (0.05x), 1M context, batch $1 / $5. The token estimate is wrong. Claude 4.7+ models use a tokenizer that yields "~30% more tokens", and 1M tokens ≈ 555k words, so a 100K-word manuscript is about **180K tokens**, not 120K. Sonnet 5.5 **cannot disable thinking** (`"between_tools"` only). | pricing page; https://platform.claude.com/docs/en/models/overview ; https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html | Intent 064 and the Cost row: re-estimate (§3). Intent 044's "under 100K" budget must count tokens with the target model's tokenizer, because a Haiku request over 100K is billed at 5x. |
+| 5 | §2.4 item 8: "**Batch path** for the deep read, at half price [V]"; D12 "run as a batch at half price"; AI-11 | CORRECTED | Anthropic's 50% batch discount exists, but **(a)** the Message Batches API is **not ZDR-eligible** ("29-day retention; async storage required"), and **(b)** Bedrock lists **Batch: not supported** for both Haiku 5.5 and Sonnet 5.5. Message Batches is also unsupported on both Bedrock endpoints. A half-price batch with zero retention does not exist on any route the architecture allows. | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention ; Bedrock Haiku 5.5 and Sonnet 5.5 cards; https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock | **Decision at risk** (AI gateway and Cost rows; intents 064 and 041). |
+| 6 | D1: "No current creative-writing leaderboard scores could be retrieved"; "Writing quality is unverified for every candidate" | CORRECTED | Both leaderboards are retrievable today and include some candidates. See the Model choice audit (§4). | https://eqbench.com/creative_writing.html ; https://www.llmreference.com/benchmark/lmarena-text-creative-writing | Intent 043 candidate list (§4). |
+
+### 1b. Amazon Bedrock (item 2)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 7 | Gaps: "Whether Haiku 5.5 is on Bedrock, in which regions, and at what Bedrock price"; arch AI gateway row "Claude Haiku 5.5 on Amazon Bedrock" | CONFIRMED (availability), price V2 | Haiku 5.5 is on Bedrock. bedrock-runtime offers no in-Region option, only geo and global profiles. **EU geo profile `eu.anthropic.claude-haiku-5-5`**: from eu-central-1 (Frankfurt) it routes to Frankfurt, Stockholm, Milan, Spain, Ireland and Paris, and it can also be called from eu-west-1. Sonnet 5.5 has the same `eu.` profile. Regional and geo endpoints carry a **10% premium** over global (Anthropic docs), so EU Haiku costs about $0.11 / $0.55 / $0.011. The AWS price table did not render. Third parties list $0.10 / $0.50 / $0.01 / $0.125 for global (V2). Access is "See Access": Haiku 5.5 and Sonnet 5.5 are **not** in the "open to all Bedrock customers" list, so check the console model-access criteria. | Bedrock Haiku 5.5 card; https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy ; https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock ; V2: https://www.llmreference.com/model/claude-haiku-5-5/aws-bedrock | Intent 041: use `eu.` profiles and budget the 1.1x premium. Add an acceptance check that model access was granted. |
+| 8 | D2: "Bedrock gives … a per-region retention mode of `none` [V]"; "Bedrock does not share data with model providers [V]" | CONFIRMED | `data_retention_mode: none`: "No request or response data is written to durable storage by AWS or shared with the model provider." It is set per Region at account or project level and applies to Messages, InvokeModel and Converse. "Amazon Bedrock does not share your content with model providers for any current mode." Only Fable 5.x models (and some OpenAI models) require retention. Haiku 5.5 and Sonnet 5.5 are not listed. At launch there is no console UI; it is set through the API. | https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html ; https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html | Intent 041: set `none` in **each** EU Region of the profile (eu-central-1 as source), and add an SCP that denies other modes. |
+| 9 | App. B item 3: "Bedrock abuse detection keeps flagged traffic up to 30 days; confirm" | CORRECTED | For Claude Haiku 5.5 and Sonnet 5.5 no model-specific retention applies. The 30-day retention covers Fable 5.x and OpenAI models only. The CSAM image check is the only universal exception, and Carrel sends text only. | abuse-detection page | Policy copy (intent 042 / AI policy): drop the 30-day caveat for the Bedrock Claude route. |
+| 10 | D2: "If Haiku 5.5 is not offered in the needed region, use Anthropic's own API … with its no-retention default"; "Haiku 5.5 and Sonnet 5.5 are not among the 'Covered Models'" | CORRECTED (fallback) | Not-covered is CONFIRMED (Covered = Fable/Mythos). On the first-party API, conversation content is "not retained by default", but **flagged content may be kept up to 2 years**, true ZDR requires a sales arrangement, and `inference_geo` offers only `global` or `us`: there is **no EU inference**. | api-and-data-retention; https://platform.claude.com/docs/en/manage-claude/data-residency | The fallback is no longer needed, since Haiku has an EU profile on Bedrock. Intent 041 note ("If Haiku 5.5 is not on Bedrock there, use Anthropic's API") should say the fallback is non-EU. |
+
+### 1c. Amazon's own models (item 3)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 11 | §0 / D1: "Amazon Ergo … launched on 2026-12-01 … a reasoning model built for coding and agent work. It always reasons … about 17 s before the first answer token"; "($1 / $3)" | CONFIRMED, with context | Launched 2026-12-01. Open-weight MoE: 1.1T total, 55B active. $1.00 / $3.00, cache read $0.03 (global). Bedrock says it runs at "over 400 output tokens per second". Marketed for "agentic coding and professional work". `reasoning_effort` accepts low…max, and **"none" returns 400**, so it always reasons. ZDR and ZOA on Bedrock. 1M context. Batch and Flex are available at the same rate. **EU: Global CRIS only, no EU geo profile.** AA (independent, on Amazon's API): **17.14 s** time to first answer token, 291 tok/s, Intelligence Index **38**. AA did not measure low effort. For comparison on the same AA metric: Haiku 5.5 medium 10.5 s, low 5.9 s. | https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html ; https://artificialanalysis.ai/models/amazon-ergo | The verdict against Ergo for **inline** features holds: it always reasons, 17 s is measured, and it has no EU profile. "Too slow" does not apply to the async deep read, where Ergo is credible. See §4. |
+| 12 | D1: "Nova Micro ($0.035 / $0.14) … text-only, a 128K context" | CONFIRMED | $0.035 / $0.14 (AA), 128K, text-only, EU geo profile, AA time to first answer token 1.26 s. Lifecycle date "EOL no sooner than Dec 05, 2025", status still Active. | https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html ; https://artificialanalysis.ai/models/nova-micro | None. |
+| 13 | D1: "Nova 2 Lite. About $0.30 / $2.50 [V2]" | CONFIRMED (V2) | $0.30 / $2.50 (AA; the AWS table did not render). 1M context. Reasoning is off by default and switchable. EU geo profile. AA non-reasoning time to first answer token 1.60 s. **"EOL no sooner than Dec 02, 2026"**, so it may now be retired at any time with notice. Prompt caching max 20K tokens, min 1K. | Nova 2 Lite card; https://artificialanalysis.ai/models/nova-2-0-lite | Intent 043: keep it as a candidate, but flag the lifecycle risk. |
+| 14 | Gaps: "Nova Lite, Pro and 2 Pro prices" | STILL UNVERIFIED (prices) | Current Amazon list: Ergo-1.0, Nova 2 Lite, Nova Lite, Nova Micro, Nova Pro, Nova 2 Sonic, Nova 2.5 Sonic, embeddings, Canvas ("was"), Reel. **Nova Premier and Nova 2 Pro are not listed.** The AWS price table is JS-rendered and did not load. | https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-amazon.html | None (not candidates). |
+| 15 | D6: "Nova Lite and Pro moderation can be customised [V2]" | CORRECTED (qualified) | Only Nova **Lite and Pro (v1)**, only "for customers with approved business use cases", via a custom-model deployment in **us-east-1 only**. Child-safety and privacy controls cannot be configured. Nova 2 Lite is not mentioned. | https://docs.aws.amazon.com/nova/latest/userguide/customizable-content-moderation.html | Held mature-route proposal: Nova is not an EU-compatible mature route. |
+| 16 | D14: "Bedrock Nova Canvas (reportedly deprecated on 2026-09-30, unverified [V2])" | CONFIRMED (in substance) | The model list describes Canvas in the past tense ("Nova Canvas was Amazon's image generation model"). | model-cards-amazon | None (AI art cut). |
+
+### 1d. Cheap-tier competitors (item 4)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 17 | D1: "Gemini 3.1 Flash-Lite ($0.25 / $1.50) and Gemini 3.8 Flash ($0.75 / $3.75, doubling on 2027-01-01)" | CONFIRMED, incomplete | Both prices CONFIRMED, including the doubling to $1.50 / $7.50 on 2027-01-01. The report missed **Gemini 3.5 Flash-Lite** ($0.30 / $2.50, July 2026), which AA treats as 3.1 Flash-Lite's successor ("deprecated and benchmarked less often"). Gemini 2.5 Flash-Lite ($0.10 / $0.40) is also still listed. AA time to first answer token: 3.1 Flash-Lite 6.08 s, 3.5 Flash-Lite 4.62 s (both reasoning). Paid-tier data is not used for training. Abuse logging is for "a limited period" with no number of days, and no ZDR statement was found. No Gemini on Bedrock (Gemma only). | https://aistudio.google.com/docs/pricing ; https://aistudio.google.com/docs/terms ; AA model pages; https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-google.html | Intent 043: replace 3.1 Flash-Lite with **3.5 Flash-Lite**. |
+| 18 | D1: "It ties with OpenAI gpt-6-luna ($0.10 / $0.01 / $0.50)"; "Rejected … no AWS-native route" | CONFIRMED (price); CORRECTED (route) | gpt-6-luna costs $0.10 / $0.01 / $0.50 (cache write $0.125). Reasoning effort accepts **none**…max. 1.05M context. **gpt-6-luna is on Amazon Bedrock** (`openai.gpt-6-luna`, launched there 2026-09-22) at the same global price, but only through **US geo or Global CRIS: no EU profile**. OpenAI models on Bedrock keep classifier-flagged traffic up to 30 days unless the account is approved for ZDR. AA time to first answer token: non-reasoning 1.42 s, low 2.43 s, medium 4.77 s. gpt-5-nano costs $0.05 / $0.40. | https://developers.openai.com/api/docs/pricing ; https://developers.openai.com/api/docs/models/gpt-6-luna ; https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-luna.html ; abuse-detection; https://artificialanalysis.ai/models/gpt-6-luna | Arch AI gateway row and D1 "Rejected": the reason is wrong. The real difference is **EU residency** plus ZDR approval. Intent 043. |
+| 19 | Gaps: "Mistral prices and fiction policy" | CORRECTED (price), policy STILL UNVERIFIED | Mistral Small 4 (v26.03): **$0.15 / $0.60**, 256K context, hybrid instruct/reasoning. "Mistral Small Creative" was **retired 2026-04-30**. Mistral's fiction content policy was not checked. | https://docs.mistral.ai/models/mistral-small-4-0-26-03 ; https://docs.mistral.ai/models | Intent 043: optional EU-vendor candidate. |
+
+### 1e. Content policy (item 5)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 20 | D6: "Anthropic's usage policy prohibits depicting sexual acts and erotic chat, with no fiction exemption [V, Anthropic AUP]" | CONFIRMED | AUP (effective Nov 12, 2026), under "Do Not Generate Sexually Explicit Content": "Depict or request sexual intercourse or sex acts"; "Generate content related to sexual fetishes or fantasies"; "Engage in erotic chats". The section has no fiction or adult-business exception. "fiction" appears only as an exemption in the disinformation section ("This does not prohibit clearly disclosed parody, satire, or fiction"). | https://www.anthropic.com/legal/aup | None. Critiquing the author's own explicit scene remains [A]; the bake-off refusal test must measure it. |
+| 21 | D6: "Gemini is the only provider checked that exposes adjustable sexual-content filters through its API (`off` / `block_only_high`) [V]" | CONFIRMED, with a caveat | The `sexually_explicit` filter can be set to `off`, `block_only_high`, etc. Default is "Off" for Gemini 2.5 and later. Child-safety protections cannot be adjusted. **However**, Google's Generative AI Prohibited Use Policy (updated 2024-12-17) still prohibits "Sexually explicit content -- for example, content created for the purpose of pornography or sexual gratification", with possible "exceptions … based on … artistic considerations". Lowering the filter does not change the policy. | https://aistudio.google.com/docs/safety-settings ; https://policies.google.com/terms/generative-ai/use-policy | Held mature-route proposal: Gemini lowers the *filter*, not the *policy*. Critique of explicit fiction is a grey area, not a licence. |
+
+### 1f. Apple (item 6)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 22 | D4 / D17: "Apple Writing Tools is disabled in Carrel's editors (`writingToolsBehavior = .none`) [V]"; Gaps: "whether `.none` removes the menu entry"; arch "disabling Writing Tools in WKWebView" | CONFIRMED (API exists); menu hiding V2 | `WKWebViewConfiguration.writingToolsBehavior` exists (iOS 18+, macOS 15+). Apple's description of `.none` is "prevent the writing tools from modifying the text in the view". An Apple DTS engineer: "You can disable Writing Tools on your WKWebView by setting the writingToolsBehavior of your WKWebViewConfiguration to `.none`". A developer reports the option then no longer appears in the selection popup (V2). | https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/writingtoolsbehavior ; https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior/none ; https://developer.apple.com/forums/thread/764462 | Intent 006 device check stays: verify that the menu entry disappears on macOS 26 and iOS 26. The D17 delegate-callback attribution stays [A]. |
+| 23 | D16: "Small context: 4K tokens guaranteed, possibly 8K"; "Private Cloud Compute … new in OS 27 … 32K context, no stored prompts, free below 2M downloads, and a daily per-user quota … managed entitlement [V2]" | PARTLY CONFIRMED | `PrivateCloudComputeLanguageModel` is available from **iOS/macOS/watchOS 27.0**, and it needs a managed entitlement. It costs nothing ("no cloud API cost") for developers **in the App Store Small Business Program with fewer than 2M first-time downloads**. There are daily limits, and Apple says "Expanded access … will be available for a fee in the future". If the app passes the threshold, the developer must migrate within 6 months. The **32K context, the "no stored prompts" claim and guardrail configurability are STILL UNVERIFIED**: Apple exposes `contextSize` but publishes no number. The on-device model changes with iOS 26.4 and 27, and Xcode's Playground estimates usage against 4,096 tokens. | https://developer.apple.com/documentation/foundationmodels/privatecloudcomputelanguagemodel ; https://developer.apple.com/private-cloud-compute/ ; https://developer.apple.com/documentation/updates/foundationmodels | "Considered and not filed" (ai AI-18): add the Small Business Program condition, and note that the minimum OS of 26 means PCC reaches only OS 27 devices. |
+| 24 | D14: "Apple's on-device `ImageCreator` API stops working in OS 27 [V]. The replacement is a system sheet" | CONFIRMED | Apple news 2026-06-11: ImageCreator "will no longer work in iOS 27, iPadOS 27, macOS 27, and visionOS 27 or later". It recommends presenting the Image Playground sheet "or … another image generation service". | https://developer.apple.com/news/?id=dz9wvq0r | None (AI art cut). |
+
+### 1g. Disclosure rules (item 7)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 25 | D8 / D13: "KDP counts brainstorming as 'AI-assisted', which needs no disclosure, but AI-written text as 'AI-generated' even after heavy edits [V]" | CONFIRMED | KDP: "AI-generated content [is] text, images, or translations created by an AI-based tool", and stays AI-generated "even if you applied substantial edits afterwards". AI-assisted means you created the content and used AI "to edit, refine, error-check, or otherwise improve" it, or only to brainstorm. "You are not required to disclose AI-assisted content." | https://kdp.amazon.com/en_US/help/topic/G200672390 | None. |
+| 26 | D13: "KDP's disclosure is internal and not shown to readers [V]" | STILL UNVERIFIED | The current KDP page does not say whether the disclosure is shown to customers. | same | Intent 065 copy: don't assert it. |
+| 27 | D8: Authors Guild "allows high-level brainstorming and outlining … treats using AI to develop characters and plot as against its spirit … de minimis"; D13: "free for members, $10 per title otherwise" | CONFIRMED, and it bites | Brainstorming and outlining are acceptable only "at a very high level". Using AI "to develop characters and plot" is outside the programme's intent "even if no AI text appears". AI-generated or modified text must be "a small or trifling amount". Members certify free. Non-members pay $10 per title. The programme is open to all authors of US-published books (UK through the Society of Authors). | https://authorsguild.org/human-authored/faq/ | **Decision at risk**: the ideation templates in intent 045 ("What does [character] want in this scene?", options, "What could go wrong here?") are character and plot development. Intent 065's mapping must not tell an author who used ideation that the work fits Human Authored. |
+| 28 | Q6: "The dates for marking obligations conflict between sources: 2 December 2026 vs 2 February 2027 for existing systems [V2]"; arch "EU AI Act marking dates" | CORRECTED (V2) | Article 50 has applied since **2 Aug 2026**. The AI Omnibus is Regulation (EU) 2026/1744, in force 27 July 2026. Article 50(2) machine-readable marking of synthetic output (including **text**) applies to **new** systems from 2 Aug 2026, and to generative systems already on the market before then from **2 Dec 2026**. No source found gives 2 Feb 2027. Law-firm sources only; the Official Journal text was not fetched. | https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force ; https://www.ropesgray.com/en/insights/viewpoints/2026/08/102nfqm/you-talkin-to-me-operationalising-the-eu-ai-acts-transparency-obligations | Carrel launches after both dates, so marking applies **from launch**, not later. Intents 065, 046 and 047 and the legal review: AI notes, comments and any AI-origin text in exports need machine-readable marking. The `origin` mark helps, but exports (.docx, EPUB, Markdown) must also carry it. |
+| 29 | D13 / D14: US Copyright Office: "Prompt-only images are not copyrightable"; "requires AI-generated material to be disclaimed in registrations [V]" | CONFIRMED (Part 2); disclaimer from 2023 guidance not re-fetched | Part 2: "the mere provision of prompts" is insufficient for authorship. Using AI "to assist in the process of creation" does not bar protection, which depends on the human's expressive contribution. The summary page does not restate the disclaimer duty; that comes from the 2023 registration guidance, which the report cites. | https://www.copyright.gov/newsnet/2025/1060.html | None. |
+
+### 1h. Harper (item 8)
+
+| # | Claim as stated (section) | Status | What is actually true | Source | Impact |
+|---|---|---|---|---|---|
+| 30 | D11: "**Harper**, which is Apache-2.0, Rust, offline and English-only [V]. It is embedded through a Rust static library … [A]"; intent 054: "Whether a usable Harper WASM build exists is unverified" | CONFIRMED / CORRECTED | The LICENSE is Apache-2.0. "Harper currently only supports English." **`harper.js` (WebAssembly) is published on npm** (v3.2.0, Apache-2.0). The npm package's unpacked size is **95.8 MB**, which bundles several builds; the size of the WASM actually shipped is **STILL UNVERIFIED**. | https://raw.githubusercontent.com/Automattic/harper/master/LICENSE ; https://raw.githubusercontent.com/Automattic/harper/master/README.md ; https://registry.npmjs.org/harper.js/latest | Intent 054: the WASM build exists, so remove "unverified" and keep the spike to measure bundle size and load time in WKWebView. |
+
+### 1i. Other [A] or [V] items checked or not
+
+| # | Claim as stated (section) | Status | Note |
+|---|---|---|---|
+| 31 | D2: "OpenAI shuts down whisper-1 and the gpt-4o transcribe models on 2027-02-26" | STILL UNVERIFIED | Not re-fetched (not decision-relevant). |
+| 32 | D2: OpenRouter 5.5% fee; Vercel no markup + ZDR; Cloudflare no ZDR | STILL UNVERIFIED | Not re-fetched (rejected alternatives). |
+| 33 | D15: Amazon Transcribe $0.006/min; gpt-transcribe ~$0.0045/min | STILL UNVERIFIED | Not re-fetched (no hosted transcription in v1). |
+| 34 | D1: "gpt-oss-120b scores 4 on the Artificial Analysis index" | STILL UNVERIFIED | Not re-fetched. EQ-Bench creative writing ranks gpt-oss-120b near the bottom (Elo 956). |
+| 35 | Gaps: "Actual refusal rates on dark fiction for Haiku 5.5" | STILL UNVERIFIED | Only the bake-off can settle it. Bedrock bills a refusal that arrives before any output in some categories (`bio`, `frontier_llm`), but not `general_harms` (Bedrock Anthropic model-cards page). |
+
+## 2. Model choice audit
+
+The owner suspects the Haiku pick is biased: the original researcher and this verifier are both Claude models. This audit treats the suspicion as live, gives the evidence rather than a defence, and names no default.
+
+### 2.1 What evidence the report actually had for Haiku
+
+It was **thin, and none of it was about fiction quality.** The report's own words are "Writing quality is unverified for every candidate". The grounds it gave for Haiku 5.5:
+- **price**, a tie with gpt-6-luna, which the report acknowledged;
+- **prompt caching**, which luna and Gemini also have;
+- **an "AWS-native route"**, a reason that is partly wrong now because luna is also on Bedrock;
+- **thinking can be turned off**, which luna (`none`) and Nova 2 Lite (off by default) also allow.
+
+The one advantage that survives verification is **structural**. Among the low-cost models on Bedrock, Haiku 5.5 is one of only three with an **EU geo profile** and `retention: none` with no ZDR approval needed; the other two are Nova 2 Lite and Nova Micro. That is a hosting and compliance argument, not a quality argument.
+
+Independent evidence on fiction quality now available cuts **against** Haiku in the cheap tier (§2.2). Both available benchmarks score **prose generation**, which Carrel never does. Carrel needs questions, short notes and editorial critique, and no public benchmark measures those. So the evidence is suggestive at most, not decisive.
+
+### 2.2 Candidates
+
+Prices are USD per 1M tokens (input / output, cache read). TTFAT is Artificial Analysis time to first answer token (prose-length prompts, vendor API). Arena = LMArena Creative Writing Elo (Oct–Nov 2026 board, via llmreference.com; rank out of about 416). EQ = EQ-Bench Creative Writing v3 Elo (page viewed 2026-12-03; judged by **Claude Sonnet 4.6**, a possible same-family bias towards Claude models).
+
+| Model | Vendor positioning | Price | Latency (AA TTFAT) | Context | Fiction content policy | Zero retention / EU | Independent fiction evidence |
+|---|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | "high-volume, latency-sensitive tasks such as classification, extraction, and routing" | 0.10 / 0.50 (0.01); >100K prompt: 5x | low 5.9 s, medium 10.5 s; thinking-off not measured | 1M | AUP bans sexual content, no fiction exception | Bedrock `none`; **EU geo** | Arena **1336 (#185)** at High. Not on EQ-Bench. |
+| Claude Sonnet 5.5 | "best combination of speed and intelligence" | 2 / 10 (0.10) | low 3.8 s, medium 4.6 s; thinking cannot be fully off | 1M | as above | Bedrock `none`; **EU geo** | Arena **1468 (#14)** at xHigh. Not on EQ-Bench. |
+| Amazon Ergo-1.0 | "agentic coding and professional work" | 1 / 3 (0.03) | **17.1 s** (default effort; always reasons) | 1M | Amazon AUP, not checked | ZDR on Bedrock; **global only, no EU geo** | None found. AA Intelligence Index 38 (general, not fiction). |
+| Amazon Nova 2 Lite | "simple automation, document processing, customer support" | 0.30 / 2.50 (V2) | non-reasoning 1.6 s | 1M | moderation customisation not offered for Nova 2 | Bedrock `none`; **EU geo**; EOL-eligible after 2026-12-02 | Arena **1292 (#226)** |
+| Amazon Nova Micro | "summarization, translation, classification" | 0.035 / 0.14 | 1.26 s | 128K | – | Bedrock; **EU geo** | None |
+| Gemini 3.5 Flash-Lite | cost-efficient Flash-Lite | 0.30 / 2.50 (0.03) | 4.6 s | 1M | filters can be off; Prohibited Use Policy bans porn | paid data not used for training; limited abuse logging; no ZDR found; not on Bedrock | Arena **1421 (#53)**; EQ **1559** |
+| Gemini 3.1 Flash-Lite | (deprecated per AA) | 0.25 / 1.50 (0.025) | 6.1 s | – | as above | as above | Arena **1401 (#76)** (Preview) |
+| Gemini 3.8 Flash | Flash | 0.75 / 3.75 → **1.50 / 7.50 from 2027-01-01** | not fetched | – | as above | as above | Arena **1489 (#8)**; EQ **1744** |
+| gpt-6-luna | "most efficient model for focused, high-volume tasks" | 0.10 / 0.50 (0.01) | none 1.4 s, low 2.4 s, medium 4.8 s | 1.05M | OpenAI policy, not re-checked | OpenAI: 30-day abuse logs unless ZDR approved. Bedrock: **US or global only**, flagged traffic 30 days unless ZDR | Arena **1363 (#115)** at Max; predecessor gpt-5.6-luna EQ **1831** |
+| gpt-6.1-terra (mid) | mid tier | 1 / 5 (0.05) | not fetched | – | as above | as above | Not found. gpt-5.6-terra: Arena 1413, EQ 1856. |
+| Mistral Small 4 | hybrid instruct/reasoning | 0.15 / 0.60 | not fetched | 256K | not checked | EU vendor; retention terms not checked | Not found (Mistral Medium 3.5: Arena 1374) |
+| Fiction-specialist products | Sudowrite: own **Muse 1.5** plus Claude 3.7 Sonnet ("Excellent") and GPT-4o mini ("Basic"); NovelAI: **Xialong**, a GLM-4.6 fine-tune; Novelcrafter: bring-your-own model, no current recommendation | – | – | – | – | – | Sudowrite's Muse models appear on EQ-Bench (muse-spark 1.1–1.3 about 1906–1928, muse-wonder 2007), but none is available as a third-party API. |
+
+Sources: AA model pages (artificialanalysis.ai/models/…); https://www.llmreference.com/benchmark/lmarena-text-creative-writing ; https://eqbench.com/creative_writing.html ; https://write.helpkit.so/using-sudowrite/1ow1qkGqof9rtcyGnrWUBS/prose-modes--models/2X5FuivhsbwUiMNym5eUqm ; https://docs.novelai.net/en/text/models ; vendor pages cited in §1.
+
+Reading:
+- In the low-price tier ($0.10–0.30 input), independent prose-preference evidence ranks **Gemini 3.5 / 3.1 Flash-Lite above gpt-6-luna, which ranks above Haiku 5.5, which ranks above Nova 2 Lite.**
+- At mid price, **Gemini 3.8 Flash** (until its price doubles) and **Sonnet 5.5** lead.
+- These boards score prose generation, so they do not settle which model asks the best questions or writes the best critique.
+- On latency for inline use, models that can switch reasoning fully off are fastest: luna about 1.4 s, Nova 2 Lite about 1.6 s. Haiku's thinking-off latency is unmeasured.
+
+### 2.3 Claims against Ergo and Nova: verified vs unverified
+
+- **Verified:**
+  - Ergo always reasons ("none" returns 400).
+  - Ergo has a 17.14 s time to first answer token on Amazon's API (independent: AA).
+  - Ergo is marketed for coding and agents.
+  - Ergo costs $1 / $3.
+  - Ergo has no EU geo profile.
+  - Nova Micro: price, 128K context, text-only.
+  - Nova 2 Lite: price (AA), 1M context, reasoning switchable.
+  - Nova customisable moderation covers only Nova v1 Lite and Pro, on approval, in us-east-1.
+- **Unverified or unfair as framed:**
+  - Ergo's latency at **low** effort has not been measured.
+  - Calling Ergo "too slow" is irrelevant for the **async deep read**. There it is cheaper than Sonnet 5.5 (about $0.20 vs $0.42 per 100K-word run) and scores higher on AA's general index than Sonnet 5.5 at medium (38 vs 31).
+  - No fiction-quality evidence exists for Ergo either way.
+  - Nova 2 Lite's low Arena score (1292) is the only fiction evidence against it.
+  - The report's latency comparison was asymmetric: Haiku at *max* effort (189 s) was used to argue for low effort, while Ergo was quoted at default effort.
+
+### 2.4 Neutral shortlist for the blind bake-off (intent 043)
+
+No default is named. Each model is tested at its fastest setting for inline features and at a moderate setting for critique.
+
+- **Inline features (ideation, coworking, capture routing):**
+  - Claude Haiku 5.5, thinking off and low;
+  - gpt-6-luna, `none` and low;
+  - Gemini 3.5 Flash-Lite;
+  - Nova 2 Lite, non-reasoning;
+  - Mistral Small 4, optional EU-vendor control.
+- **Chapter critique and deep read:**
+  - Claude Sonnet 5.5, low and medium;
+  - Gemini 3.8 Flash (note the 2027 price);
+  - Amazon Ergo-1.0, low;
+  - gpt-6.1-terra;
+  - the inline winner at higher effort.
+- **Record for every candidate:**
+  - EU-residency status (EU geo profile, global only, or another vendor);
+  - zero-retention status;
+  - refusal count on the first user's darkest material.
+
+These are hard filters the owner may weight differently from quality. Today only the Claude and Nova models satisfy "Bedrock + EU geo + retention none" with no extra approval.
+
+**Audit conclusion.** The Haiku pick rested on price, hosting and caching, not on any evidence of fiction quality. The independent creative-writing evidence that now exists ranks Haiku 5.5 **below** Gemini Flash-Lite and gpt-6-luna in its price tier. That evidence measures prose generation, which Carrel deliberately avoids, so it is not decisive. Haiku's real, verified advantage is compliance plumbing: an EU geo profile on Bedrock with `retention: none`. The architecture should call Haiku the **initial plumbing route**, not the "primary model", and let the blind bake-off pick the model. Ergo is correctly excluded from inline features, but it belongs in the deep-read bake-off.
+
+## 3. Cost recomputation (item 9)
+
+The report's own usage assumptions (App. A) are applied at verified prices. The EU geo endpoint adds 1.1x. Each coworking session is assumed to need one 5-minute cache write.
+
+| Feature (report's usage) | Typical | Heavy (5x) |
+|---|---|---|
+| Coworking 300 × (6K cached + 2K fresh / 300 out), plus 20 cache writes | $0.138 | $0.69 |
+| Ideation 100 × (8K cached + 2K / 800) | $0.068 | $0.34 |
+| Chapter critique 8 × (10K cached + 30K / 4K) | $0.041 | $0.20 |
+| Summaries 10 × (8K / 300) | $0.010 | $0.05 |
+| Capture filing 60 × (3K / 100) | $0.021 | $0.10 |
+| Haiku subtotal × 1.1 EU | **$0.305** | **$1.53** |
+| Deep read, Sonnet 5.5 **on-demand** (no ZDR batch exists), 100K words ≈ 180K tokens in / 6K out = $0.42 per run × 1.1; 0.5 runs typical, 2.5 heavy | $0.23 | $1.16 |
+| **Total** | **≈ $0.54** (report: $0.36) | **≈ $2.69** (report: $2.15) |
+
+Caveats:
+- If Haiku runs with thinking on rather than off, output tokens could multiply. That is unmeasured.
+- The report's own Appendix A total ($0.36 typical) does not match its §0 range of $0.30–0.60.
+
+**Does the ~$1.50 cap still make sense?**
+- For typical use, yes: there is about 3x headroom.
+- For heavy use, no: the interactive features alone reach about $1.53, and deep reads push the total to about $2.7.
+- Recommendation: either keep $1.50 for **interactive** features and meter the deep read separately (for example one included run per month, with a pre-flight estimate as intent 064 already plans), or raise the single cap to about $3.
+- The intent 064 acceptance criterion "100K-word run under $1" still holds at about $0.46.
+
+## 4. Decisions at risk
+
+1. **Deep read "batch at half price"** (arch AI gateway and Cost rows; intents 064 and 041). There is no zero-retention batch: Bedrock has no batch for Haiku or Sonnet 5.5, and Anthropic's batch keeps data 29 days.
+   - Change intent 064 to an on-demand job run by the gateway with `retention: none`.
+   - Drop the Notes line "Bedrock batch needs S3…".
+   - Re-estimate at about $0.46 per 100K-word run.
+   - Add Ergo-1.0 as a deep-read bake-off candidate.
+2. **"Primary route is Claude Haiku 5.5"** (arch AI gateway row; intents 041 and 043). The evidence does not support calling it the primary model on quality.
+   - Reword the row to "initial plumbing route (Haiku 5.5, `eu.` Bedrock profile); the bake-off decides".
+   - Fix the rejected-alternatives cell: "Amazon Ergo (always reasons, 17 s first answer; not for inline)".
+   - Update intent 043's candidates per §2.4: replace Gemini 3.1 Flash-Lite with 3.5 Flash-Lite; add Gemini 3.8 Flash, Ergo, gpt-6.1-terra and optionally Mistral Small 4; note the Nova 2 Lite lifecycle risk and that Sonnet 5.5 cannot turn thinking off.
+   - Add a per-candidate "EU residency / ZDR" column.
+3. **The gpt-6-luna rejection reason is wrong** (ai D1; intent 043): luna *is* on Bedrock. The true trade-off is that it is US or global only, with 30-day flagged-traffic retention unless ZDR is approved.
+4. **Cost row and $1.50 cap** (arch Cost row; intent 041): typical is about $0.54, not $0.36, and heavy is about $2.7, not $2.
+   - Keep $1.50 for interactive features and meter the deep read separately, or raise the cap to about $3.
+   - Fix token estimates for the newer tokenizer: about 1.8 tokens per English word.
+5. **Bedrock route details** (intent 041):
+   - Use `eu.anthropic.claude-haiku-5-5` from eu-central-1, with a 1.1x price premium.
+   - Set `data_retention_mode: none` by API in every source Region, and add an SCP.
+   - Check model access: Haiku and Sonnet 5.5 are not "open to all".
+   - Use explicit cache breakpoints only.
+   - The Anthropic-API fallback has **no EU inference** and keeps flagged content up to 2 years, so mark it as non-EU or drop it.
+   - Remove the 30-day abuse-retention caveat from the policy copy for this route.
+6. **EU AI Act Art. 50(2)** (arch "Known unverified facts"; intents 065, 046, 047 and the legal review): marking already applies to new systems, so it applies from Carrel's launch. Plan machine-readable marking of AI output in the app and in exports, not only an internal `origin` mark.
+7. **Authors Guild vs ideation** (intents 045 and 065): AI help with "characters and plot" is outside Human Authored even when no AI text is used.
+   - Intent 065's mapping must say that using Ideas or Coworking on character or plot likely rules out Human Authored certification.
+   - Consider telling the author this in the consent sheet (intent 042).
+8. **Mature route** (held proposal; ai D6): lowering Gemini's filters does not lift Google's ban on pornographic content, and Nova moderation customisation is US-only, v1-only and needs approval. Neither is a clean mature route.
+9. **Intent 045 latency target (<2.5 s)**: achievable only with reasoning fully off. Haiku thinking-off latency is unmeasured (low effort is 5.9 s on AA). Make it a bake-off measurement.
+10. **Intent 054**: harper.js (WASM) exists, so drop "unverified" and keep the size and load spike.
+
+## 5. Search budget
+
+**8 of 40** WebSearch calls used. All other checks were direct page fetches (WebFetch or a headless browser).

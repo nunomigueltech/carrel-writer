@@ -40,7 +40,8 @@ the server vault (intent 029); Dropbox or Google Drive APIs.
 
 ## Notes
 - Dropbox and Google Drive are supported only by choosing a folder they sync. Reason: no OAuth to build or maintain.
-- Background writes to third-party providers on iOS may fail [unverified]. That is why iCloud Drive is the default.
+- Background writes to third-party providers on iOS may fail [unverified; no source covers it, so it needs a device test]. That is why iCloud Drive is the default.
+- Bookmarks are not stable. Re-prompt when resolution fails, retry an empty directory listing once (a file provider can return an empty first listing), and test after a reboot.
 - Tier: foundation.
 - Depends on: intent 009, intent 011, intent 012.
 - Research (reports in `docs/research/`): client F9, D4; data C4, D5, D13; interop C8, D11; product P38, D27, D37.

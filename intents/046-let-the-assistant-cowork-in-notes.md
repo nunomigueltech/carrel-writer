@@ -41,10 +41,12 @@ coworking in chapter prose; multi-user coworking.
 - [ ] `speak: false` inserts nothing.
 - [ ] After 3 dismissals, automatic triggers stop while ⌘J still works.
 - [ ] Editing an AI note marks only the typed characters as typed.
+- [ ] Each assistant note carries machine-readable AI marking.
 - [ ] The scripted session costs under $0.02.
 
 ## Notes
 no extra decisions beyond `docs/architecture.md`.
+- AI output needs machine-readable marking from launch (EU AI Act Article 50(2) applies to new systems since 2 Aug 2026). The `ai` origin record is the source, and the legal review (intent 042) settles the form.
 - Tier: core.
 - Depends on: intent 044, intent 018, intent 008.
 - Research (reports in `docs/research/`): ai AI-08, D9, §2.1.

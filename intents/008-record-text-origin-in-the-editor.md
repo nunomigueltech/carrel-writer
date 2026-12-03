@@ -32,7 +32,9 @@ the authorship view and report (intent 065); AI features themselves.
 - [ ] Pasting 500 words gives a typed-words delta of 0.
 
 ## Notes
-- Scoped down from ai D10: dictation through the system keyboard counts as typed, because the WebView cannot reliably tell it apart [unverified].
+- Scoped down from ai D10: dictation through the system keyboard counts as typed, because the WebView cannot reliably tell it apart (WebKit fires input events without composition events and has no dictation input type).
+- Define the `origin` mark with `inclusive: false`, so the CRDT binding gives it expand `none` and newly typed characters are unmarked.
+- Whether a Writing Tools rewrite arrives as `insertReplacementText` is unknown. The `system.writingTools` value needs a device test in intent 006.
 - The authorship view is deferred to intent 065 because AI does not write chapter prose in v1.
 - Tier: foundation.
 - Depends on: intent 005.

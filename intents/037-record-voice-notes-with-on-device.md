@@ -15,11 +15,11 @@ Record spoken ideas on iPhone and Mac. The audio is kept, and the device transcr
 
 - A record UI and playback.
 - AAC mono at about 32 kbps.
-- SpeechTranscriber, with DictationTranscriber as the fallback.
-- World names passed as contextual strings.
+- SpeechTranscriber, checked at runtime with `isAvailable` and `supportedLocale(equivalentTo:)`; then DictationTranscriber as the fallback; then audio only.
+- World names passed as contextual strings. Apple documents contextual strings and custom vocabulary only on DictationTranscriber's page, so the intent tests both transcribers.
 - An editable transcript with the `dictated` origin.
 - Language follows the system, with an override.
-- The voice variant of the App Intent and the Action button.
+- The voice variant of the App Intent. Baseline: the intent opens the app in the foreground on its record sheet (`openAppWhenRun`), including from the Action button, which runs it through a Shortcut. True background or Lock Screen recording through `AudioRecordingIntent` (which needs a Live Activity for the whole recording) is a stretch behind a small spike.
 - Audio synced through intent 016.
 - An optional "auto-delete audio after 90 days" setting, off by default.
 
@@ -36,7 +36,9 @@ hosted transcription; AI summarising or filing (intent 066); the watch (intent 0
 
 ## Notes
 - Default retention: keep audio until the author deletes it.
-- SpeechAnalyzer's device and locale requirements are unverified.
+- Apple publishes no device list for SpeechAnalyzer. Check `SpeechTranscriber.isAvailable` and the supported locales at runtime, install assets through `AssetInventory`, and test on a physical device (the Simulator is unsupported). One developer reports `isAvailable` false on an iPhone 11 Pro (anecdotal).
+- `AudioRecordingIntent` started cold from the background or the Lock Screen fails in developer reports ("Target is not foreground"; audio session activation failing on iOS 26), which is why the baseline opens the app.
+- The "name transcribes correctly 4 of 5" target may need DictationTranscriber with contextual strings or a custom language model.
 - Tier: core.
 - Depends on: intent 035, intent 036, intent 016, intent 008.
 - Research (reports in `docs/research/`): product P18, D21; ai AI-13, D15; data C7, D11, open Q4.

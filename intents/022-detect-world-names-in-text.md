@@ -35,6 +35,7 @@ decorations and peek (intent 023); suggestions of names not yet added (intent 02
 
 ## Notes
 - A single Swift implementation (rejecting client's TypeScript matcher). Reason: one behaviour everywhere.
+- Parity baselines, not selling points: Novelcrafter already has a per-entry exclusions list and a case-sensitive toggle, and LegendKeeper underlines only the first match and prefers the longest. Novelcrafter's docs say nothing about possessives, so do not claim it lacks them. Other apps detect names too (Novelcrafter, LivingWriter, Sudowrite in its draft tool, LegendKeeper). What stays open is native, offline, forgiving matching with clean prose and automatic handling of names that are common words.
 - If intent 006 measures the bridge as too slow, port the matcher to TypeScript and test it against the same corpus.
 - Tier: core.
 - Depends on: intent 021, intent 006.

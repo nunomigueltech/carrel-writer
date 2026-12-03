@@ -32,7 +32,8 @@ commenting (intent 050); a web editor (not planned).
 - [ ] The web build contains no editing code paths.
 
 ## Notes
-- Default host: a static host on a free tier (for example Cloudflare Pages). Whether Supabase Storage can serve HTML is unverified.
+- Host: a static host on a free tier (for example Cloudflare Pages). This is a decision, not just a default: Supabase Storage and Edge Functions serve HTML as `text/plain` unless the paid Custom Domain add-on is on.
+- The web reader may use the JS automerge-repo if intent 004 picks Automerge, since only automerge-repo-swift is dormant.
 - Tier: later.
 - Depends on: intent 005, intent 015.
 - Research (reports in `docs/research/`): product P39, D38; client L4, D2.

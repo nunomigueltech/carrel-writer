@@ -14,7 +14,7 @@ This is the first collaboration step. The author shares a work, or chosen chapte
 **In scope:**
 
 - A `share_links` table holding a token hash, the work, the chapters, an expiry and a revoked flag.
-- A `share` Edge Function that serves snapshots for valid tokens.
+- A `share` Edge Function that serves snapshots for valid tokens. It returns JSON for the static reader, never HTML.
 - The same function accepts comment changes that touch only the comments document.
 - Rate limiting.
 - Commenting on ranges in the web reader.
