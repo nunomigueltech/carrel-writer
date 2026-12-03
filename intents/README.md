@@ -24,7 +24,76 @@ None.
 
 ### Pending
 
-None.
+| # | Title | Area | Owner | Updated |
+|---|---|---|---|---|
+| [001](001-scaffold-the-monorepo-with-linux-ci.md) | Scaffold the monorepo with Linux CI | foundation |  | 2026-12-03 |
+| [002](002-ship-an-empty-app-to-testflight.md) | Ship an empty app to TestFlight | release |  | 2026-12-03 |
+| [003](003-define-the-chapter-document-schema-v1.md) | Define the chapter document schema v1 | editor |  | 2026-12-03 |
+| [004](004-spike-automerge-chapter-documents-end-to.md) | Spike Automerge chapter documents end to end | data |  | 2026-12-03 |
+| [005](005-build-the-editor-bundle-and-bridge.md) | Build the editor bundle and bridge | editor |  | 2026-12-03 |
+| [006](006-run-the-on-device-editor-go.md) | Run the on-device editor go/no-go spike | editor |  | 2026-12-03 |
+| [007](007-store-documents-locally-and-read-them.md) | Store documents locally and read them in Swift | data |  | 2026-12-03 |
+| [008](008-record-text-origin-in-the-editor.md) | Record text origin in the editor | editor |  | 2026-12-03 |
+| [009](009-build-the-app-shell-with-chapter.md) | Build the app shell with chapter sidebar and autosave | platform |  | 2026-12-03 |
+| [010](010-build-the-import-pipeline-with-markdown.md) | Build the import pipeline with Markdown and text | interop |  | 2026-12-03 |
+| [011](011-build-the-export-engine-with-markdown.md) | Build the export engine with Markdown, text and HTML | interop |  | 2026-12-03 |
+| [012](012-define-the-open-project-archive.md) | Define the open project archive | interop |  | 2026-12-03 |
+| [013](013-back-up-automatically-to-a-folder.md) | Back up automatically to a folder you choose | data |  | 2026-12-03 |
+| [014](014-stand-up-supabase-and-sign-in.md) | Stand up Supabase and sign-in | data |  | 2026-12-03 |
+| [015](015-sync-documents-between-a-user-s.md) | Sync documents between a user's devices | data |  | 2026-12-03 |
+| [016](016-sync-audio-and-image-files.md) | Sync audio and image files | data |  | 2026-12-03 |
+| [017](017-start-writing-in-a-minute-and.md) | Start writing in a minute and resume where you left off | platform |  | 2026-12-03 |
+| [018](018-add-the-chapter-panel-status-synopsis.md) | Add the chapter panel: status, synopsis, notes, to-dos | planning |  | 2026-12-03 |
+| [019](019-carry-unfinished-to-dos-forward-and.md) | Carry unfinished to-dos forward and track open threads | planning |  | 2026-12-03 |
+| [020](020-add-focus-mode-themes-and-fonts.md) | Add focus mode, themes and fonts | editor |  | 2026-12-03 |
+| [021](021-add-world-entries-with-one-field.md) | Add world entries with one field | world |  | 2026-12-03 |
+| [022](022-detect-world-names-in-text.md) | Detect world names in text | world |  | 2026-12-03 |
+| [023](023-highlight-world-names-and-peek-at.md) | Highlight world names and peek at entries | world |  | 2026-12-03 |
+| [024](024-grow-the-world-from-the-prose.md) | Grow the world from the prose | world |  | 2026-12-03 |
+| [025](025-autocomplete-names-and-link-them-in.md) | Autocomplete names and link them in notes | world |  | 2026-12-03 |
+| [026](026-check-spelling-with-the-world-dictionary.md) | Check spelling with the world dictionary | editor |  | 2026-12-03 |
+| [027](027-browse-compare-and-restore-chapter-versions.md) | Browse, compare and restore chapter versions | versions |  | 2026-12-03 |
+| [028](028-comment-on-the-manuscript.md) | Comment on the manuscript | collab |  | 2026-12-03 |
+| [029](029-keep-an-off-provider-backup-vault.md) | Keep an off-provider backup vault on S3 | data |  | 2026-12-03 |
+| [030](030-import-from-google-docs.md) | Import from Google Docs | interop |  | 2026-12-03 |
+| [031](031-import-word-documents.md) | Import Word documents | interop |  | 2026-12-03 |
+| [032](032-export-word-manuscripts.md) | Export Word manuscripts | interop |  | 2026-12-03 |
+| [033](033-export-epub-and-send-it-to.md) | Export EPUB and send it to an e-reader | interop |  | 2026-12-03 |
+| [034](034-export-reading-and-manuscript-pdfs.md) | Export reading and manuscript PDFs | interop |  | 2026-12-03 |
+| [035](035-collect-ideas-in-an-inbox-and.md) | Collect ideas in an inbox and file them | capture |  | 2026-12-03 |
+| [036](036-capture-ideas-from-anywhere-on-mac.md) | Capture ideas from anywhere on Mac and iPhone | capture |  | 2026-12-03 |
+| [037](037-record-voice-notes-with-on-device.md) | Record voice notes with on-device transcription | capture |  | 2026-12-03 |
+| [038](038-set-word-and-time-goals-with.md) | Set word and time goals with gentle feedback | goals |  | 2026-12-03 |
+| [039](039-send-opt-in-reminders-and-show.md) | Send opt-in reminders and show What's New | platform |  | 2026-12-03 |
+| [040](040-delete-an-account-and-export-all.md) | Delete an account and export all its data | platform |  | 2026-12-03 |
+| [041](041-run-the-ai-gateway-and-its.md) | Run the AI gateway and its app client | ai |  | 2026-12-03 |
+| [042](042-gate-ai-behind-one-opt-in.md) | Gate AI behind one opt-in switch | ai |  | 2026-12-03 |
+| [043](043-pick-ai-models-with-a-bake.md) | Pick AI models with a bake-off on real material | ai |  | 2026-12-03 |
+| [044](044-assemble-grounded-ai-context.md) | Assemble grounded AI context | ai |  | 2026-12-03 |
+| [045](045-ask-the-assistant-for-ideas-and.md) | Ask the assistant for ideas and questions | ai |  | 2026-12-03 |
+| [046](046-let-the-assistant-cowork-in-notes.md) | Let the assistant cowork in notes | ai |  | 2026-12-03 |
+| [047](047-critique-a-chapter-with-anchored-comments.md) | Critique a chapter with anchored comments | ai |  | 2026-12-03 |
+| [048](048-save-whole-manuscript-named-drafts.md) | Save whole-manuscript named drafts | versions |  | 2026-12-03 |
+| [049](049-build-a-read-only-reader-for.md) | Build a read-only reader for the app and the web | editor |  | 2026-12-03 |
+| [050](050-share-a-private-feedback-link.md) | Share a private feedback link | collab |  | 2026-12-03 |
+| [051](051-share-works-with-other-app-users.md) | Share works with other app users | collab |  | 2026-12-03 |
+| [052](052-notify-collaborators-with-push.md) | Notify collaborators with push | collab |  | 2026-12-03 |
+| [053](053-let-invited-editors-suggest-and-edit.md) | Let invited editors suggest and edit | collab |  | 2026-12-03 |
+| [054](054-check-grammar-on-device.md) | Check grammar on device | editor |  | 2026-12-03 |
+| [055](055-share-one-world-across-several-works.md) | Share one world across several works | world |  | 2026-12-03 |
+| [056](056-plan-on-a-board-and-a.md) | Plan on a board and a threads grid | planning |  | 2026-12-03 |
+| [057](057-run-writing-sprints-and-see-stats.md) | Run writing sprints and see stats | goals |  | 2026-12-03 |
+| [058](058-add-widgets-for-goals-and-capture.md) | Add widgets for goals and capture | goals |  | 2026-12-03 |
+| [059](059-import-scrivener-projects.md) | Import Scrivener projects | interop |  | 2026-12-03 |
+| [060](060-import-epub-and-ao3-downloads.md) | Import EPUB and AO3 downloads | interop |  | 2026-12-03 |
+| [061](061-refresh-a-project-from-google-docs.md) | Refresh a project from Google Docs | interop |  | 2026-12-03 |
+| [062](062-import-word-review-passes.md) | Import Word review passes | interop |  | 2026-12-03 |
+| [063](063-export-print-ready-pdf.md) | Export print-ready PDF | interop |  | 2026-12-03 |
+| [064](064-deep-read-the-whole-manuscript.md) | Deep-read the whole manuscript | ai |  | 2026-12-03 |
+| [065](065-show-authorship-and-export-a-human.md) | Show authorship and export a human-authored record | ai |  | 2026-12-03 |
+| [066](066-suggest-where-captures-belong-with-ai.md) | Suggest where captures belong with AI | ai |  | 2026-12-03 |
+| [067](067-apply-ai-rules-in-shared-projects.md) | Apply AI rules in shared projects | ai |  | 2026-12-03 |
+| [068](068-capture-voice-notes-on-apple-watch.md) | Capture voice notes on Apple Watch | capture |  | 2026-12-03 |
 
 ## Archive
 
