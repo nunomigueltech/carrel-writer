@@ -31,7 +31,7 @@ signing; C2PA; keystroke replay.
 - [ ] One AI-origin sentence in Ch 4 shows under Ch 4, and the KDP mapping says "AI-generated, disclose".
 - [ ] A Human-only project reports 0 AI characters.
 - [ ] A project that used Ideas or Coworking on character or plot shows a note that this likely falls outside Human Authored certification.
-- [ ] Exports (`.docx`, EPUB, Markdown) carry machine-readable marking on AI-origin text.
+- [ ] The authorship record names the machine-readable marking that exports carry (intent 069).
 - [ ] The JSON validates against a published schema.
 - [ ] The hash changes when any manuscript character changes.
 

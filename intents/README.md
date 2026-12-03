@@ -94,6 +94,9 @@ None.
 | [066](066-suggest-where-captures-belong-with-ai.md) | Suggest where captures belong with AI | ai |  | 2026-12-03 |
 | [067](067-apply-ai-rules-in-shared-projects.md) | Apply AI rules in shared projects | ai |  | 2026-12-03 |
 | [068](068-capture-voice-notes-on-apple-watch.md) | Capture voice notes on Apple Watch | capture |  | 2026-12-03 |
+| [069](069-mark-ai-written-text-in-exports.md) | Mark AI-written text in exports | interop |  | 2026-12-03 |
+| [070](070-keep-long-novels-fast.md) | Keep long novels fast | platform |  | 2026-12-03 |
+| [071](071-deliver-the-latest-book-to-an.md) | Deliver the latest book to an Android e-reader | platform |  | 2026-12-03 |
 
 ## Archive
 
