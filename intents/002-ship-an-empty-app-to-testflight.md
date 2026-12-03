@@ -22,7 +22,7 @@ Get the build-and-distribute pipe working end to end. Xcode Cloud builds an empt
 
 **Out of scope:**
 
-the watch target (intent 068); App Store submission; push entitlement (intent 052).
+the watch target (intent 068); App Store submission (intent 093); push entitlement (intent 052).
 
 ## Acceptance criteria
 - [ ] The app installs from TestFlight on the first user's Mac and iPhone and shows a placeholder screen.

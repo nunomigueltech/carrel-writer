@@ -22,7 +22,7 @@ Make a world entry as light as "name, maybe a line, some tags", exactly as the o
 
 **Out of scope:**
 
-the facts table; relationships; per-entry history.
+the facts table; relationships; per-entry history (intent 085).
 
 ## Acceptance criteria
 - [ ] Creating an entry needs only a name and Return.

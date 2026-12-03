@@ -25,7 +25,7 @@ Meet GDPR and App Store obligations: download everything, and delete the account
 
 **Out of scope:**
 
-legal review (non-blocking owner question).
+legal review (intent 092).
 
 ## Acceptance criteria
 - [ ] The export contains every work, note, entry, inbox item and audio file.
