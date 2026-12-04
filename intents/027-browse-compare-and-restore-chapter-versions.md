@@ -23,7 +23,7 @@ Let the author browse automatic checkpoints and named versions of a chapter, com
 
 **Out of scope:**
 
-whole-manuscript drafts (intent 048); diffs of notes.
+whole-manuscript drafts (intent 048); diffs of notes (intent 085).
 
 ## Acceptance criteria
 - [ ] Two hours of editing produce at least 2 automatic checkpoints.

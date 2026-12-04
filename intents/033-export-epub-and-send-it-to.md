@@ -8,7 +8,7 @@ area: interop
 # Export EPUB and send it to an e-reader
 
 ## Goal
-Produce valid, accessible EPUB 3 for stores and readers, styled to work on e-ink. Add one-tap ways to get it onto the first user's e-reader. This is the filed part of the Android e-reader ask; an app is held in the held Android reader app proposal.
+Produce valid, accessible EPUB 3 for stores and readers, styled to work on e-ink. Add one-tap ways to get it onto the first user's e-reader. This is the filed part of the Android e-reader ask; the seamless route is the Android reader app in intent 071.
 
 ## Scope
 **In scope:**
@@ -22,7 +22,7 @@ Produce valid, accessible EPUB 3 for stores and readers, styled to work on e-ink
 
 **Out of scope:**
 
-fixed layout; KPF and MOBI; DRM; an OPDS feed (in the held Android reader app proposal's options).
+fixed layout; KPF and MOBI; DRM; automatic delivery to an Android e-reader (intent 071).
 
 ## Acceptance criteria
 - [ ] EPUBCheck reports 0 errors on the fixture in CI.

@@ -94,6 +94,31 @@ None.
 | [066](066-suggest-where-captures-belong-with-ai.md) | Suggest where captures belong with AI | ai |  | 2026-12-03 |
 | [067](067-apply-ai-rules-in-shared-projects.md) | Apply AI rules in shared projects | ai |  | 2026-12-03 |
 | [068](068-capture-voice-notes-on-apple-watch.md) | Capture voice notes on Apple Watch | capture |  | 2026-12-03 |
+| [069](069-mark-ai-written-text-in-exports.md) | Mark AI-written text in exports | interop |  | 2026-12-03 |
+| [070](070-keep-long-novels-fast.md) | Keep long novels fast | platform |  | 2026-12-03 |
+| [071](071-deliver-the-latest-book-to-an.md) | Deliver the latest book to an Android e-reader | platform |  | 2026-12-03 |
+| [072](072-split-merge-and-move-scenes-between.md) | Split, merge and move scenes between chapters | editor |  | 2026-12-03 |
+| [073](073-find-and-replace-across-the-book.md) | Find and replace across the book | editor |  | 2026-12-03 |
+| [074](074-keep-free-notes-that-belong-to.md) | Keep free notes that belong to no chapter | planning |  | 2026-12-03 |
+| [075](075-turn-a-note-into-story-pieces.md) | Turn a note into story pieces | planning |  | 2026-12-03 |
+| [076](076-add-images-and-maps-to-the.md) | Add images and maps to the world | world |  | 2026-12-03 |
+| [077](077-collect-research-with-sources.md) | Collect research with sources | world |  | 2026-12-03 |
+| [078](078-keep-a-reference-open-beside-the.md) | Keep a reference open beside the chapter | world |  | 2026-12-03 |
+| [079](079-search-everything.md) | Search everything | world |  | 2026-12-03 |
+| [080](080-continue-on-another-device.md) | Continue on another device | data |  | 2026-12-03 |
+| [081](081-keep-goals-and-settings-the-same.md) | Keep goals and settings the same on every device | data |  | 2026-12-03 |
+| [082](082-sync-safely-between-different-app-versions.md) | Sync safely between different app versions | data |  | 2026-12-03 |
+| [083](083-heal-sync-quietly.md) | Heal sync quietly | data |  | 2026-12-03 |
+| [084](084-say-problems-in-plain-words.md) | Say problems in plain words | platform |  | 2026-12-03 |
+| [085](085-restore-earlier-versions-of-notes-and.md) | Restore earlier versions of notes and entries | versions |  | 2026-12-03 |
+| [086](086-bring-back-deleted-items-from-recently.md) | Bring back deleted items from Recently Deleted | data |  | 2026-12-03 |
+| [087](087-fit-the-ipad.md) | Fit the iPad | platform |  | 2026-12-03 |
+| [088](088-listen-to-a-chapter-read-aloud.md) | Listen to a chapter read aloud | platform |  | 2026-12-03 |
+| [089](089-run-an-accessibility-pass.md) | Run an accessibility pass | platform |  | 2026-12-03 |
+| [090](090-send-feedback-and-crash-reports-privately.md) | Send feedback and crash reports privately | platform |  | 2026-12-03 |
+| [091](091-watch-backend-spend.md) | Watch backend spend | release |  | 2026-12-03 |
+| [092](092-publish-the-privacy-terms-and-ai.md) | Publish the privacy, terms and AI policies | release |  | 2026-12-03 |
+| [093](093-submit-the-app-to-the-app.md) | Submit the app to the App Store | release |  | 2026-12-03 |
 
 ## Archive
 

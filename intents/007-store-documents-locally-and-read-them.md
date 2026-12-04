@@ -25,7 +25,7 @@ Build the on-device store. The CRDT document bytes (the format intent 004 choose
 
 **Out of scope:**
 
-sync (intent 015); the history UI (intent 027); full-text search UI.
+sync (intent 015); the history UI (intent 027); full-text search UI (intent 079).
 
 ## Acceptance criteria
 - [ ] Killing the process 1 s after a change loses nothing, checked by an automated test.
